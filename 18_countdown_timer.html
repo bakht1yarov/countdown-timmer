@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year Countdown</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1546271876-06cb43c7b334?q=80&w=1600&h=900&fit=crop') no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 50px;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+      text-align: center;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 30px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      min-width: 100px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .time-box h2 {
+      margin: 0;
+      font-size: 4rem;
+      font-weight: 600;
+      color: #00e5ff;
+      text-shadow: 0 0 10px #00e5ff;
+    }
+
+    .time-box span {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .countdown {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="year-title">New Year Countdown</h1>
+  <div class="countdown">
+    <div class="time-box">
+      <h2 id="days">00</h2>
+      <span>Days</span>
+    </div>
+    <div class="time-box">
+      <h2 id="hours">00</h2>
+      <span>Hours</span>
+    </div>
+    <div class="time-box">
+      <h2 id="minutes">00</h2>
+      <span>Minutes</span>
+    </div>
+    <div class="time-box">
+      <h2 id="seconds">00</h2>
+      <span>Seconds</span>
+    </div>
+  </div>
+
+  <script>
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minsEl = document.getElementById('minutes');
+    const secsEl = document.getElementById('seconds');
+    const yearTitle = document.getElementById('year-title');
+
+    const currentYear = new Date().getFullYear();
+    const newYearTime = new Date(`January 01 ${currentYear + 1} 00:00:00`);
+    
+    yearTitle.innerText = `${currentYear + 1} New Year Countdown`;
+
+    function updateCountdown() {
+      const currentTime = new Date();
+      const diff = newYearTime - currentTime;
+
+      const d = Math.floor(diff / 1000 / 60 / 60 / 24);
+      const h = Math.floor(diff / 1000 / 60 / 60) % 24;
+      const m = Math.floor(diff / 1000 / 60) % 60;
+      const s = Math.floor(diff / 1000) % 60;
+
+      daysEl.innerHTML = d < 10 ? '0' + d : d;
+      hoursEl.innerHTML = h < 10 ? '0' + h : h;
+      minsEl.innerHTML = m < 10 ? '0' + m : m;
+      secsEl.innerHTML = s < 10 ? '0' + s : s;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
